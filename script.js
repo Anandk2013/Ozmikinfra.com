@@ -268,9 +268,46 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Contact Phone Modal
+     ------------------------------------------------------------------------ */
+  const contactModal = document.getElementById("contact-modal");
+  const contactModalClose = document.getElementById("contact-modal-close");
+  const contactTriggers = document.querySelectorAll("[data-open-contact]");
+  let lastContactTrigger = null;
+
+  const openContactModal = (trigger) => {
+    if (!contactModal) return;
+    lastContactTrigger = trigger;
+    closeMenu();
+    contactModal.hidden = false;
+    document.body.classList.add("modal-open");
+    if (contactModalClose) contactModalClose.focus();
+  };
+
+  const closeContactModal = () => {
+    if (!contactModal || contactModal.hidden) return;
+    contactModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastContactTrigger) lastContactTrigger.focus();
+  };
+
+  contactTriggers.forEach((btn) => {
+    btn.addEventListener("click", () => openContactModal(btn));
+  });
+
+  if (contactModalClose) contactModalClose.addEventListener("click", closeContactModal);
+
+  if (contactModal) {
+    contactModal.addEventListener("click", (e) => {
+      if (e.target === contactModal) closeContactModal();
+    });
+  }
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeModal();
+      closeContactModal();
       closeMenu();
     }
   });
